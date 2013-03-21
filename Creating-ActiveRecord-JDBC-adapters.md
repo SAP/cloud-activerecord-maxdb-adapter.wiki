@@ -26,7 +26,7 @@ __Note__: Virtually all object-relational mapping frameworks provide support to 
 
 You may start with a direct attempt to use AR-JDBC with your database. It produces some generic SQL code that may, or may not work with your database. If your application scenario is not that complex, it may work fine. If it doesn't work, then you need an adapter for your db platform.
 
-Basically, the ActiveRecord JDBC Adapter (AR-JDBC for short) is really a great framework, which is made extensible so that other modules could be plugged in. Currently numerous database platforms are supported in that way, like MySQL, MS SQL, DB2, Derby, Oracle, Postgre, etc. They are distributed as separate gems, although the code of the AR-JDBC gem hosts some parts as well.
+Basically, the ActiveRecord JDBC Adapter (AR-JDBC for short) is really a great framework, which is made extensible so that other modules could be plugged in. Currently numerous database platforms are supported in that way, like MySQL, MS SQL, DB2, Derby, Oracle, Postgre, etc. They are distributed as separate gems, although the code of the AR-JDBC gem hosts some parts of them as well.
 
 You shouldn't get scared from the complexity of all these things and concepts, or if you get stuck somewhere. Remember, there are a lot of already existing adapters (some of them heavily used and with production quality) that you can perfectly learn from. Exploring those adapters and searching through their code, applying some analogy learning, running your app with them can give you a lot of insights and information. Stepping with a debugger into their code is a valuable option as well. Of course, from time to time you may need to google around certain issues and topics, in order to decide what to do. This is perfectly okay.
 
