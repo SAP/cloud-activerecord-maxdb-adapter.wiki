@@ -55,11 +55,11 @@ Examples of such trans-language calls can be found [here](https://github.com/jru
 
   `  end `
 
-The _indexes_ method called exists nowhere in the Ruby world, rather it is coming from the Java code above.
+The _indexes_ method called here exists nowhere in the Ruby world, rather it is coming from the Java code shown above.
 
 So you see that the *@connection* plays a central role in the adapter concepts, sometimes you use it directly, sometimes not.
 
-How do you use this Java part ? Again, inheritance: you can inherit from the generic AR-JDBC class, and plugin your extension class via a special JRuby service load mechanism. Here is how to achieve this: check [BasicLibraryService](http://jruby.org/apidocs/org/jruby/runtime/load/BasicLibraryService.html) and [LoadService](http://jruby.org/apidocs/org/jruby/runtime/load/LoadService.html). For dealing with the logistics of the Java parts of your gem, you can see how we have done it here. Of course, all this is thanks to numberless talks, discussions and advices from experts in the JRuby community.
+How do you use this Java part ? Again, inheritance: you can inherit from the generic AR-JDBC class, and plugin your extension class via a special JRuby service load mechanism. Here is how to achieve this: check [BasicLibraryService](http://jruby.org/apidocs/org/jruby/runtime/load/BasicLibraryService.html) and [LoadService](http://jruby.org/apidocs/org/jruby/runtime/load/LoadService.html) classes. For dealing with the logistics of the Java parts of your gem, you can see how we have done it here. Of course, all this is thanks to numberless talks, discussions and advices from experts in the JRuby community.
 
 Basically, your adapter evolves in executing iterations of the following kind: take some application, configure it to use your adapter, and try to run it successfully against your database. This includes running the db:migrate task, for getting started. Once you have your db schema populated, you start your application and execute some business logic with it - according to the scenarios that you wish to cover. If some problem occurs, most probaby it will be related to a wrong SQL statement being sent to the db. Now step aside from all this Ruby stuff, and take some time to figure out what the correct SQL code should be. You may need to check some documentation for your database. When you get to know the places where the SQL statement should be modified in order to work for your db, you will have to find where in the AR-JDBC Ruby API you can apply such modification. And next you apply it, and ... try again.
 
