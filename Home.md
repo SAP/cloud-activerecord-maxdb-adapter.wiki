@@ -1,0 +1,1 @@
+Welcome to the activerecord-maxdb-adapter wiki!
