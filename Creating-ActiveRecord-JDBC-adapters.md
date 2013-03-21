@@ -22,7 +22,7 @@ from database to database.
 
 Second, you need to get acquainted with the [ActiveRecord JDBC adapter project](https://github.com/jruby/activerecord-jdbc-adapter). This is a framework that enables ActiveRecord applications to work on top of the JDBC driver for your database. You can think of it as some kind of ActiveRecord - JDBC translator: it manages to transform the ActiveRecord API usages in your Rails code to JDBC calls, that are being sent to your database. This is the place to mention that obviously these usages don't cover any places in your Rails app where you resort from using the ActiveRecord API, and code SQL statements directly. Those won't get modified by AR-JDBC and will go directly to the db as-they-are (isn't this what you want, after all ?). So if you have such application parts, then you should either think of how to change their SQL code (if needed) so that it works with your db, or you should rather try to migrate from using native SQL to calling the ORM API of the ActiveRecord framework. You could also check the [Arel gem](https://github.com/rails/arel) which provides means to construct complex SQL queries in a convenient DSL form.
 
-__Note__: Virtually all object-relational mapping frameworks provide support to performing native SQL calls. Take JPA for example.
+__Note__: Virtually all object-relational mapping frameworks provide support to performing native SQL calls. If you come from the Java world, recall JPA for example.
 
 You may start with a direct attempt to use AR-JDBC with your database. It produces some generic SQL code that may, or may not work with your database. If your application scenario is not that complex, it may work fine. If it doesn't work, then you need an adapter for your db platform.
 
