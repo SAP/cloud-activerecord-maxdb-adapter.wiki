@@ -29,7 +29,7 @@ You shouldn't get scared from the complexity of all these things and concepts, o
 
 ## Getting Started
 
-But how do you go for creating a new adapter ? Well, what we did was to start with a new gem, which was effectively an empty adapter. We created one gem just for wrapping the JDBC driver of the database, and one gem for the empty adapter itself. You can take a look, for example [here](https://github.com/nicksieger/activerecord-cachedb-adapter), to see what an empty adapter looks like. In Ruby terms, it is just a set of Ruby modules and classes that inherit from AR-JDBC but don't really do anything special: they are either empty, or just call the super (parent) implementation.
+But how do you go for creating a new adapter ? Well, what we did was to start with a new gem, which was effectively an empty adapter. We created one gem just for wrapping the JDBC driver of the database - [here](https://github.com/sapnwcloudlabs/jdbc-maxdb-gem), and one gem for the empty adapter itself. You can take a look, for example [here](https://github.com/nicksieger/activerecord-cachedb-adapter), to see what an empty adapter looks like. In Ruby terms, it is just a set of Ruby modules and classes that inherit from AR-JDBC but don't really do anything special: they are either empty, or just call the super (parent) implementation.
 
 The adapter itself is usually placed in the *lib/arjdbc/your_db_name/adapter.rb* file. The file *connection_methods.rb* on the same level is used for defining connection specifics. They will be later used when *config/database.yml* is configured to use your adapter. In case your adapter defines its own Arel visitor, it is to be found in file like *lib/arel/visitors/your_db_name.rb*.
 
