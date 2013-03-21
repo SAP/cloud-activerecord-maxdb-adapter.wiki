@@ -47,7 +47,7 @@ Still, if nothing else helps you in your situation, you can resort to using the 
   
 ` }`   
 
-Examples of such trans-language calls can be found [here](https://github.com/jruby/activerecord-jdbc-adapter/blob/master/lib/arjdbc/oracle/adapter.rb):
+Examples of such trans-language calls can be found [here](https://github.com/jruby/activerecord-jdbc-adapter/blob/master/lib/arjdbc/oracle/adapter.rb#L298):
 
 `   def indexes(table, name = nil) ` 
 
