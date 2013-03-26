@@ -28,7 +28,7 @@ You may start with a direct attempt to use AR-JDBC with your database. It produc
 
 Basically, the ActiveRecord JDBC Adapter (AR-JDBC for short) is really a great framework, which is made extensible so that other modules could be plugged in. Currently numerous database platforms are supported in that way, like MySQL, MS SQL, DB2, Derby, Oracle, Postgre, etc. They are distributed as separate gems, although the code of the AR-JDBC gem hosts some parts of them as well.
 
-You shouldn't get scared from the complexity of all these things and concepts, or if you get stuck somewhere. Remember, there are a lot of already existing adapters (some of them heavily used and with production quality) that you can perfectly learn from. Exploring those adapters and searching through their code, applying some analogy learning, running your app with them can give you a lot of insights and information. Stepping with a debugger into their code is a valuable option as well. Of course, from time to time you may need to google around certain issues and topics, in order to decide what to do. This is perfectly okay.
+You shouldn't get scared from the complexity of all these things and concepts, or if you get stuck somewhere. You can perfectly learn from all of the already existing adapters (some of them heavily used and with production quality). Exploring those adapters and searching through their code, applying some analogy learning, running your app with them and the corresponding databases can give you a lot of insights and information. Stepping with a debugger into their code is another valuable option. Of course, from time to time you may need to google around certain issues and topics, in order to decide what to do. This is perfectly okay.
 
 ## Getting Started
 
