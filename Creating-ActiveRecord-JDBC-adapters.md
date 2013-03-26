@@ -15,7 +15,7 @@ __Note__: Everything that we are talking about here is within the context of the
 
 For a prerequisite, you should have a JDBC driver that works with your database. This is a must. AR-JDBC will eventually use the JDBC protocol: it won't communicate with the db through some native connectors/protocols.
 
-__Note__: Of course, knowing the basics of Ruby, ActiveRecord (and its ORM conventions), Rails, JRuby is also assumed. Otherwise this article shouldn't be of big interest, or usefulness to you.
+__Note__: Of course, knowing the basics of Ruby, ActiveRecord and its ORM conventions, Rails, JRuby is also assumed. Otherwise this article shouldn't be of big interest, or usefulness to you.
 
 First, you would need to know well your database platform, in terms of its SQL dialect and specifics, quoting table and column names when they are used inside SQL queries, supported data types and keywords, etc. Those vary greatly
 from database to database.
