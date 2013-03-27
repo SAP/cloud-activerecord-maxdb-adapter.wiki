@@ -1,4 +1,6 @@
-For the beginning, take a look at the `modify_types` method of the adapter. This is the place where you can code the data types that your database supports. Most of the time this information will be used during DDL execution, that is, during db:migrate for example. As always, you can check to see what other adapters do here.
+Of course, for fixing all those use cases we were influenced by checking what other adapters do in similar situations. Still, we had to conduct a research on our own.
+
+For the beginning, take a look at the `modify_types` method of the adapter. This is the place where you can code the data types that your database supports. Most of the time this information will be used during DDL execution, that is, during `db:migrate` for example. As always, you can check to see what other adapters do here.
 
 The `create_table` method is the place to tell what should be done when a new table is being created. You may need to do something more besides the table creation: in the case of the MaxDB adapter we create a corresponding sequence as well. It is needed for generating primary key values for that table.
 
