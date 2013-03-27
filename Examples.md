@@ -85,7 +85,7 @@ One of the hardest times we had was related with a failing application scenario,
 
     tp[:primary_key] = "INTEGER NOT NULL DEFAULT SERIAL PRIMARY KEY"
 
-Somehow the default value for such columns was `0`, and we checked with the MySQL adapter (where the scenario worked fine) that the default value was `nil`. After some debugging we verified that we really needed `nil`, otherwise ActiveRecord doesn't even think that value syncing with the db is needed. We checked with a very small and simple JDBC example that what the database returns as a default value for a primary key column (in terms of the JDBC metadata API) was that `"DEFAULT SERIAL"`-alike string. And it is clear that the above mapping is causing this. This was the fix that worked for us:
+Somehow the default value for such columns was `0`, and we checked with the MySQL adapter (where the scenario worked fine) that the default value was `nil`. After some debugging we verified that we really needed `nil`, otherwise ActiveRecord doesn't even think that value syncing with the db is needed. We checked with a very small and simple JDBC example that what the database returns as a default value for a primary key column (in terms of the JDBC metadata API) was that `"DEFAULT SERIAL"`-alike string. And it is clear that the above mapping is causing this (and ActiveRecord was treating this as `0`). This was the fix that worked for us:
 
     module ActiveRecord
       module ConnectionAdapters
