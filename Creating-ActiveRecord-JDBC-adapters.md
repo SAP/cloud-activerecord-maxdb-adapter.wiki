@@ -49,11 +49,9 @@ Still, if nothing else helps you in your situation, you can resort to using the 
 
 Examples of such trans-language calls can be found [here](https://github.com/jruby/activerecord-jdbc-adapter/blob/master/lib/arjdbc/oracle/adapter.rb#L298):
 
-`   def indexes(table, name = nil) ` 
-
-   `   @connection.indexes(table, name, @connection.connection.meta_data.user_name) ` 
-
-  `  end `
+    def indexes(table, name = nil)
+      @connection.indexes(table, name, @connection.connection.meta_data.user_name)
+    end
 
 The _indexes_ method called here exists nowhere in the Ruby world, rather it is coming from the Java code shown above.
 
