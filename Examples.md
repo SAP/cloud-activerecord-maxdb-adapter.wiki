@@ -56,3 +56,11 @@ Next, we got issues with the difference between Sybase ASE and other database sy
         end
       }
     end
+
+The next problem was with the MaxDB adapter: we got an error in a SQL statement, which contained the COALESCE operator. MaxDB doesn't support this conversion operator, but has the VALUE one:
+
+    # MaxDB does not support COALESCE function/operator. We use VALUE instead.
+    def exec_update(sql, name, binds)
+      sql.gsub!(/COALESCE/i, 'VALUE')
+      super(sql, name, binds)
+    end
