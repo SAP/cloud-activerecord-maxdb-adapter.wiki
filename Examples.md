@@ -1,4 +1,4 @@
-Of course, for fixing all those use cases we were influenced by checking what other adapters do in similar situations. Still, we had to conduct a research on our own.
+Of course, for fixing all those use cases we were influenced by checking what other adapters do in similar situations. Still, we had to conduct a research on our own: there's no universal recipe for how to fix things.
 
 For the beginning, take a look at the `modify_types` method of the adapter. This is the place where you can code the data types that your database supports. Most of the time this information will be used during DDL execution, that is, during `db:migrate` for example. As always, you can check to see what other adapters do here.
 
