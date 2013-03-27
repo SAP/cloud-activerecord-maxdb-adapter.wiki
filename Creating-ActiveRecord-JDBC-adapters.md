@@ -53,9 +53,9 @@ Examples of such trans-language calls can be found [here](https://github.com/jru
       @connection.indexes(table, name, @connection.connection.meta_data.user_name)
     end
 
-The _indexes_ method called here exists nowhere in the Ruby world, rather it is coming from the Java code shown above.
+The `indexes` method called here exists nowhere in the Ruby world, rather it is coming from the Java code shown above.
 
-So you see that the *@connection* plays a central role in the adapter concepts, sometimes you use it directly, sometimes not.
+So you see that the `@connection` plays a central role in the adapter concepts, sometimes you use it directly, sometimes not.
 
 How do you use this Java part ? Again, inheritance: you can inherit from the generic AR-JDBC class, and plugin your extension class via a special JRuby service load mechanism. Here is how to achieve this: check [BasicLibraryService](http://jruby.org/apidocs/org/jruby/runtime/load/BasicLibraryService.html) and [LoadService](http://jruby.org/apidocs/org/jruby/runtime/load/LoadService.html) classes. For dealing with the logistics of the Java parts of your gem, you can see how we have done it here. 
 
