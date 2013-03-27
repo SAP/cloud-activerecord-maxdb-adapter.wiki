@@ -4,6 +4,16 @@ For the beginning, take a look at the `modify_types` method of the adapter. This
 
 The `create_table` method is the place to tell what should be done when a new table is being created. You may need to do something more besides the table creation: in the case of the MaxDB adapter we create a corresponding sequence as well. It is needed for generating primary key values for that table.
 
+A simple example was related with quoting: Sybase ASE doesn't allow you to create a column which has a reserved word for a name, like 'limit' ... unless you quote it:
+
+    # We need column name quoting since some identifiers like the string 'public' are keywords
+    # in Sybase ASE and therefore would not be allowed as valid column names.
+    def quote_column_name(name)
+      "[#{name}]"
+    end
+
+Taking a look that the MS SQL adapter does the same thing, it was pretty clear that this was our fix. Actually, Sybase ASE and SQL Server have some common background, and are still similar in some ways.
+
 In the case of MaxDB we specified the logic for how to retrieve the next value from the sequence - this is completely vendor specific code (and Sybase ASE doesn't even support sequences):
 
     def next_sequence_value(sequence_name)
