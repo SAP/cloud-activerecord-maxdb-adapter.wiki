@@ -64,3 +64,19 @@ The next problem was with the MaxDB adapter: we got an error in a SQL statement,
       sql.gsub!(/COALESCE/i, 'VALUE')
       super(sql, name, binds)
     end
+
+MaxDB has its own way of specifying LIMIT and OFFSET keywords. We had to reflect this - after checking the Arel API it seemed to be perfect for this:
+
+    # Add logic for handling the OFFSET keyword. In MaxDB's SQL dialect, the offset 
+    # value is just appended after the limit one with a comma, aka: LIMIT 10, 8
+    # instead of the core Arel behaviour: LIMIT 10 OFFSET 8. So we override core Arel
+    # behaviour here.
+    # See http://maxdb.sap.com/doc/7_8/45/4c3b2746991798e10000000a1553f6/content.htm
+    # 
+    # Drawback: This code obviously relies on the fact that the core Arel library 
+    # visits the limit and offset nodes in this exact order.
+	      
+    def visit_Arel_Nodes_Offset o
+      ", #{visit o.expr}"
+      end
+    end
