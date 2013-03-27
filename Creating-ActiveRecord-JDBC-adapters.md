@@ -42,13 +42,10 @@ The generic AR-JDBC adapter is to be found in [this file](https://github.com/jru
 
 Still, if nothing else helps you in your situation, you can resort to using the Java part of the AR-JDBC framework. Basically, it consists of a detailed class which handles the communication with the db on the JDBC level. You can directly operate on the JDBC connection level, analyze the statements, modify them, convert back and forth from JRuby to Java, etc. This is the lowermost level after which the execution flow leaves the adapter, enters the JDBC driver and then travels to the db. So this is the last layer/chance where you could affect the SQL code being produced. Take a look at this class [here](https://github.com/jruby/activerecord-jdbc-adapter/blob/master/src/java/arjdbc/jdbc/RubyJdbcConnection.java), and its public methods API. Some of the current adapters make use of this mechanism, and provide their own subclasses of the `RubyJdbcConnection` class ([Oracle](https://github.com/jruby/activerecord-jdbc-adapter/blob/master/src/java/arjdbc/oracle/OracleRubyJdbcConnection.java), [SQLite3](https://github.com/jruby/activerecord-jdbc-adapter/blob/master/src/java/arjdbc/sqlite3/SQLite3RubyJdbcConnection.java), [MySQL](https://github.com/jruby/activerecord-jdbc-adapter/blob/master/src/java/arjdbc/mysql/MySQLRubyJdbcConnection.java), etc.). Note the interesting way that particular public methods from this Java class are exposed and visible for the Ruby part, via using a special JRuby annotation:
 
-`@JRubyMethod(name = "indexes") ` 
-
-` public IRubyObject indexes(ThreadContext context, IRubyObject tableName, IRubyObject name, IRubyObject schemaName) {  ` 
-
-  `   return indexes(context, toStringOrNull(tableName), toStringOrNull(name), toStringOrNull(schemaName));  `  
-  
-` }`   
+    @JRubyMethod(name = "indexes")
+    public IRubyObject indexes(ThreadContext context, IRubyObject tableName, IRubyObject name, IRubyObject schemaName) {
+        return indexes(context, toStringOrNull(tableName), toStringOrNull(name), toStringOrNull(schemaName));
+    }
 
 Examples of such trans-language calls can be found [here](https://github.com/jruby/activerecord-jdbc-adapter/blob/master/lib/arjdbc/oracle/adapter.rb#L298):
 
