@@ -57,6 +57,14 @@ Next, we got issues with the difference between Sybase ASE and other database sy
       }
     end
 
+    def change_column_null(table_name, column_name, null)
+      if null
+        execute "ALTER TABLE #{quote_table_name(table_name)} MODIFY #{quote_column_name(column_name)} NULL"
+      else
+        execute "ALTER TABLE #{quote_table_name(table_name)} MODIFY #{quote_column_name(column_name)} NOT NULL"
+      end
+    end
+
 The next problem was with the MaxDB adapter: we got an error in a SQL statement, which contained the COALESCE operator. MaxDB doesn't support this conversion operator, but has the VALUE one:
 
     # MaxDB does not support COALESCE function/operator. We use VALUE instead.
