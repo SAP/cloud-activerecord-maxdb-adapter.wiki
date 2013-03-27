@@ -27,3 +27,26 @@ The next is a tricky one. We observed that sometimes when the application saves 
         @connection.execute(sql)
       end
     end   
+
+Next, we got issues with the difference between Sybase ASE and other database systems with regards to some defaults. Sybase ASE uses by default non nullable columns, while most other databases use nullable columns. This is a db level setting, and can be easily changed by executing some commands to the db (most probably they will need admin rights), but in our adapter we assumed the database to be a black box: the application has to find a way to work with it, assuming that no admin control can be applied. That's why in the adapter we introduced the following logic:
+
+    def create_table(name, options = {})
+      super(name, options)
+      change_non_default_columns_to_be_nullable(name)
+    end
+
+    # This is needed because of the default Sybase ASE setting, which is to have
+    # NOT NULL on all table columns - the opposite to most other databases.
+    #
+    # After having created a particular table, we retrieve all the columns in
+    # it. We modify each such column, which is not a primary key and which
+    # does not have a default value, to be nullable.
+    def change_non_default_columns_to_be_nullable(table_name)
+      primary_keys = primary_keys(table_name)
+
+      @connection.columns(table_name).each { |column|
+        if !column.has_default? && !primary_keys.include?(column.name)
+          change_column_null(table_name, column.name, true)
+        end
+      }
+    end
