@@ -66,4 +66,4 @@ Of course, we are not stating that every possible issue should be solvable in th
 Eventually the targeted scenarios for your app will be running fine. Next, if you wish you may try the same steps with another Rails app, etc. Of course, the adapter will get more and more mature in time, depending heavily on the number of applications and scenarios that you have enabled successfully with it. This iterative strategy is also recommended by Ola Bini in his book [Practical JRuby on Rails Web 2.0 Projects](http://www.apress.com/9781590598818).
 
 
-Let's take a look at some real world [examples](https://github.com/sapnwcloudlabs/activerecord-maxdb-adapter/wiki/Examples) of issues that we had, and how we solved them.
+Let's take a look at some real world [examples](https://github.com/SAP/cloud-activerecord-maxdb-adapter/wiki/Examples) of issues that we had, and how we solved them.
