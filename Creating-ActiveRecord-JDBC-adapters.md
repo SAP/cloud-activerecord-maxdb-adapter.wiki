@@ -1,6 +1,6 @@
 ## Overview
 
-These are our thoughts, comments and shared experience from creating two ActiveRecord JDBC Adapter projects, for the SAP MaxDB and Sybase ASE databases. It is to be noted that we are neither JRuby, nor ActiveRecord experts, but we believe that the learning curve for starting an adapter project for your database is not that high at all. Moreover, it is fun and a very fruitful exploratory task.
+These are our thoughts, comments and shared experience from creating two ActiveRecord JDBC Adapter projects, for the SAP MaxDB and [Sybase](https://github.com/SAP/cloud-activerecord-jdbcsybase-adapter) ASE databases. It is to be noted that we are neither JRuby, nor ActiveRecord experts, but we believe that the learning curve for starting an adapter project for your database is not that high at all. Moreover, it is fun and a very fruitful exploratory task.
 
 We try to answer this question: _what could be a possible road map for you, if you have a new database that you want to create an adapter for_ ?
 
